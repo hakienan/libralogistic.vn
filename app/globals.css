@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    @apply bg-cargo/30;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto max-w-content px-5 sm:px-8;
+  }
+
+  /* Nhãn nhỏ kiểu mã chứng từ */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-cargo-deep;
+  }
+
+  /* Đường lưới mảnh giống biểu mẫu hải quan */
+  .hairline {
+    @apply border-t border-ink/10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cargo focus-visible:ring-offset-2;
+  }
+  .btn-primary {
+    @apply btn bg-cargo text-ink hover:bg-cargo-deep hover:text-white;
+  }
+  .btn-dark {
+    @apply btn bg-navy text-white hover:bg-ink;
+  }
+  .btn-ghost {
+    @apply btn border border-ink/15 bg-white text-ink hover:border-ink/40;
+  }
+
+  .card {
+    @apply rounded-xl border border-ink/8 bg-white shadow-card;
+  }
+
+  /* Nội dung bài viết (markdown render) */
+  .prose-article h2 {
+    @apply mt-8 mb-3 text-xl font-bold text-ink;
+  }
+  .prose-article h3 {
+    @apply mt-6 mb-2 text-lg font-bold text-ink;
+  }
+  .prose-article p {
+    @apply my-4 leading-relaxed text-steel;
+  }
+  .prose-article ul {
+    @apply my-4 list-disc space-y-1 pl-6 text-steel;
+  }
+  .prose-article ol {
+    @apply my-4 list-decimal space-y-1 pl-6 text-steel;
+  }
+  .prose-article a {
+    @apply text-cargo-deep underline underline-offset-2;
+  }
+  .prose-article strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-article img {
+    @apply my-6 rounded-lg;
+  }
+
+  /* Khung phiếu chứng từ ở hero */
+  .manifest-row {
+    @apply flex items-center justify-between border-b border-white/10 py-3 text-sm last:border-b-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
